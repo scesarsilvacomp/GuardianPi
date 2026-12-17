@@ -200,7 +200,7 @@ Cole o conteúdo do repositório. O arquivo é comentado e faz o seguinte:
 | `chain forward` (política `drop`) | Bloqueia as redes protegidas → rede dos adultos e a porta 853; permite as redes protegidas → Internet | Isola as redes e dificulta o DNS criptografado (DoT) |
 | `chain prerouting` (tabela `nat`) | Redireciona para o Pi qualquer DNS na porta 53 enviado a outro servidor | Quem configurar 8.8.8.8 à mão continua passando pelo filtro |
 | `chain postrouting` (`masquerade`) | Tradução de endereços (NAT) na saída pela `eth0` | Os dispositivos protegidos navegam usando o endereço do Pi |
-| `table ip6 filter` | Bloqueia a entrada de IPv6, exceto ICMPv6 | O protótipo não encaminha IPv6, que ficaria sem filtragem |
+| `table ip6 filter` | Recusa novas conexões IPv6 ao próprio Pi, exceto ICMPv6 | Protege os serviços do Pi também por IPv6; o encaminhamento IPv6 fica desligado (`net.ipv6.conf.all.forwarding = 0`, padrão do sistema) |
 
 Valide e ative:
 
@@ -236,7 +236,7 @@ sudo nft list ruleset
    | Configurações → DNS → *Upstream* | `https://family.cloudflare-dns.com/dns-query` e `https://family.adguard-dns.com/dns-query`, modo **paralelo** | Servidores com filtro familiar, que bloqueiam conteúdo adulto |
    | Configurações → DNS → *Fallback* | `1.1.1.3` e `94.140.14.15` | Reserva, também com filtro familiar |
    | Configurações → DNS → *Bootstrap* | `9.9.9.10` e `149.112.112.10` | Resolvem os nomes dos servidores de *upstream* |
-   | Configurações → DNS | Desativar IPv6 (AAAA) e habilitar DNSSEC | Coerente com o IPv6 desligado nas redes protegidas |
+   | Configurações → DNS | Desativar IPv6 (AAAA) e habilitar DNSSEC | O Pi não encaminha IPv6, então os clientes não devem receber endereços IPv6 que não conseguiriam usar |
    | Filtros → Listas de bloqueio | **AdGuard DNS filter** ativa | Bloqueia domínios de anúncios e rastreadores |
    | Filtros → Regras personalizadas | Ex.: `\|\|dominio-a-bloquear.com^` | Bloqueia um domínio e todos os seus subdomínios |
 

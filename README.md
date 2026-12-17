@@ -69,7 +69,7 @@ O guia completo, com o motivo de cada arquivo e os testes de verificação, est�
 - A filtragem atua sobre **nomes de domínio**. Não bloqueia páginas ou conteúdos dentro de um site permitido.
 - Não alcança **DNS sobre HTTPS**, **VPNs** nem **dados móveis**.
 - Não protege dispositivos que se conectam à **rede dos adultos**.
-- O **IPv6** fica desligado nas redes protegidas.
+- O **IPv6** não é encaminhado pelo Pi, e o AdGuard Home não responde a consultas AAAA. Assim, as redes protegidas ficam sem IPv6 externo, mas não há uma segmentação IPv6 equivalente à do IPv4.
 - Não há **controle por horário** nesta versão.
 - A regra que libera a porta 3000 na `eth0` só é necessária na configuração inicial do AdGuard Home. Convém removê-la depois.
 - O AdGuard Home guarda o registro de consultas por 90 dias. Esse registro pode conter dados pessoais das crianças (LGPD), então limite quem tem acesso ao painel.

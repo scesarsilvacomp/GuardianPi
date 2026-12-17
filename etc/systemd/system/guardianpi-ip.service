@@ -1,0 +1,16 @@
+[Unit]
+Description=Atribuir IPs estaticos GuardianPi (wlan0 e eth1)
+After=network.target NetworkManager.service
+Before=dnsmasq.service hostapd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=-/sbin/ip addr flush dev wlan0
+ExecStartPre=-/sbin/ip addr flush dev eth1
+ExecStart=/sbin/ip addr add 192.168.10.1/24 dev wlan0
+ExecStart=/sbin/ip link set eth1 up
+ExecStart=/sbin/ip addr add 192.168.11.1/24 dev eth1
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

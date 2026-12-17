@@ -1,0 +1,46 @@
+# Trechos de /opt/AdGuardHome/AdGuardHome.yaml (AdGuard Home v0.107.80).
+# NAO e um arquivo completo: serve como referencia para ajustar as opcoes
+# pela interface web ou no arquivo gerado pela instalacao.
+# A secao de usuarios foi omitida por conter dados de acesso.
+
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 53
+  anonymize_client_ip: false
+  upstream_dns:
+    - https://family.cloudflare-dns.com/dns-query
+    - https://family.adguard-dns.com/dns-query
+  bootstrap_dns:
+    - 9.9.9.10
+    - 149.112.112.10
+    - 2620:fe::10
+    - 2620:fe::fe:10
+  fallback_dns:
+    - 1.1.1.3
+    - 94.140.14.15
+  upstream_mode: parallel
+  allowed_clients: []
+  disallowed_clients: []
+  blocked_hosts:
+    - version.bind
+    - id.server
+    - hostname.bind
+  cache_enabled: true
+  aaaa_disabled: true
+  enable_dnssec: true
+filters:
+  - enabled: true
+    name: AdGuard DNS filter
+  - enabled: false
+    name: AdAway Default Blocklist
+dhcp:
+  enabled: false
+filtering:
+  blocking_mode: default
+  safe_search:
+    enabled: false
+  parental_enabled: false
+  safebrowsing_enabled: false
+  protection_enabled: true
+  filtering_enabled: true
